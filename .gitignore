@@ -1,0 +1,67 @@
+import pygame
+import random
+import sys
+
+# Initialize Pygame
+pygame.init()
+
+# Set up the screen
+screen_width = 800
+screen_height = 600
+screen = pygame.display.set_mode((screen_width, screen_height))
+pygame.display.set_caption('Dancing Ghost')
+
+# Colors
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
+
+# Load ghost image (ensure you have an image file in the same directory)
+# You can replace 'ghost.png' with any image you like for the ghost
+ghost_image = pygame.image.load('ghost.png')
+ghost_rect = ghost_image.get_rect()
+
+# Variables for movement
+ghost_speed = 5
+ghost_directions = ['left', 'right', 'up', 'down']
+ghost_move = random.choice(ghost_directions)
+
+# Function to move ghost randomly
+def move_ghost():
+    global ghost_rect, ghost_move
+    if ghost_move == 'left':
+        ghost_rect.x -= ghost_speed
+        if ghost_rect.x <= 0:
+            ghost_move = 'right'
+    elif ghost_move == 'right':
+        ghost_rect.x += ghost_speed
+        if ghost_rect.x >= screen_width - ghost_rect.width:
+            ghost_move = 'left'
+    elif ghost_move == 'up':
+        ghost_rect.y -= ghost_speed
+        if ghost_rect.y <= 0:
+            ghost_move = 'down'
+    elif ghost_move == 'down':
+        ghost_rect.y += ghost_speed
+        if ghost_rect.y >= screen_height - ghost_rect.height:
+            ghost_move = 'up'
+
+# Dancing Ghost Animation Function
+def dancing_ghost():
+    move_ghost()
+    screen.fill(BLACK)  # Clear screen with black background
+    screen.blit(ghost_image, ghost_rect)  # Draw ghost at its current position
+    pygame.display.update()  # Update display
+
+# Main game loop
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    dancing_ghost()
+
+    pygame.time.Clock().tick(30)  # Control the frame rate
+
+pygame.quit()
+sys.exit()
